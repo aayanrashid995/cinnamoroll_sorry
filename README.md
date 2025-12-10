@@ -5,7 +5,7 @@
 ## What is this?
 This is a High-Priority Apology Interface.
 
-I did something dumb. Instead of facing the consequences like a normal adult, I spent 2 hours coding a website featuring a Sanrio character to do the heavy lifting for me.
+I did something dumb. Instead of facing the consequences like a normal adult, I spent an hour coding a website featuring a Sanrio character to do the heavy lifting for me.
 
 This is a static web page designed with one goal: To make it statistically impossible for the user to stay mad at me.
 
