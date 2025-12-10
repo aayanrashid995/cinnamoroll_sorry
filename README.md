@@ -19,7 +19,7 @@ This is a static web page designed with one goal: To make it statistically impos
 ## Tech Stack
 
 - HTML5 (Structure of my regret)
-- CSS3 (Styling over the cracks in our relationship)
+- CSS3 
 - JavaScript (Logic to force a "Yes")
 - 0% Backend (Just like my defense for what I did)
 
@@ -30,12 +30,8 @@ Download the code before I mess something else up.
 
 git clone https://github.com/aayanrashid995/cinnamoroll-apology.git
 
-Step 2: Customize the Pleading
-Open sorry.html.
-- Search for the apology text.
-- Change it to whatever specific thing you did (e.g., "I'm sorry I ate your leftovers").
 
-Step 3: Ship to Production
+Step 2: Ship to Production
 1. Rename sorry.html to index.html.
 2. Push to GitHub.
 3. Turn on GitHub Pages in Settings.
