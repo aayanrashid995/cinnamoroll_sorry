@@ -237,17 +237,11 @@
         .missing-ring {
             position: absolute; width: 220px; height: 220px; border-radius: 50%;
             border: 2px solid rgba(255, 107, 157, 0.35); top: 50%; left: 50%;
-            transform: translate(-50%, -50%); animation: ringExpand 2.4s ease-out infinite;
+            transform: translate(-50%, -50%); animation: ringExpand 2.4s ease-in-out infinite;
         }
-        .missing-ring::before, .missing-ring::after {
-            content: ''; position: absolute; inset: 0; border-radius: 50%;
-            border: 2px solid rgba(255, 107, 157, 0.35); animation: ringExpand 2.4s ease-out infinite;
-        }
-        .missing-ring::before { animation-delay: 0.8s; }
-        .missing-ring::after { animation-delay: 1.6s; }
         @keyframes ringExpand {
-            0% { transform: scale(0.6); opacity: 0.9; }
-            100% { transform: scale(1.9); opacity: 0; }
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+            50% { transform: translate(-50%, -50%) scale(1.15); opacity: 0.15; }
         }
         .missing-send-btn {
             position: relative; z-index: 2; width: 170px; height: 170px; border-radius: 50%; border: none;
@@ -428,7 +422,9 @@
             "You're so much fun to be around", "Your shyness is cute", "Your dreams are cool", "You're very kind",
             "You make me happy", "You're gentle", "You're memorable", "We understand each other", "You're my moon",
             "Partner in crime", "I like how you say my name", "You're simply the best", "I appreciate you a lot. ❤️",
-            "We'll visit japan one day", "life feels like a ghibli movie with you"
+            "We'll visit japan one day", "life feels like a ghibli movie with you", "pyaru", "my literature genius", "I love playing roblox with you",
+            "I really do admire you", "cute bunny", "mera chand", "Its so cute when you get mad (also scary)", "Im proud of you for everything",
+            "You deserve so much in life", "I always wanna see you happy"
         ];
 
         // --- GLOBAL INITIALIZATION ---
@@ -449,7 +445,7 @@
         }
 
         // --- MISSING YOU PAGE (real push notification via ntfy.sh) ---
-        const NTFY_TOPIC = 'missing_you';
+        const NTFY_TOPIC = 'missing_you_aya';
         const missingMessages = [
             'missing you right now 🩷',
             'thinking about you 💭',
@@ -457,40 +453,29 @@
             'come talk to me',
             'you popped into my head again'
         ];
-        let missingCooldown = false;
         async function sendMissingYou() {
-            if (missingCooldown) return;
             const btn = document.getElementById('missingSendBtn');
             const status = document.getElementById('missingStatus');
-            missingCooldown = true;
             btn.disabled = true;
             status.textContent = 'Sending...';
             const msg = missingMessages[Math.floor(Math.random() * missingMessages.length)];
             try {
-                await fetch(`https://ntfy.sh/${NTFY_TOPIC}`, {
+                const res = await fetch(`https://ntfy.sh/${NTFY_TOPIC}`, {
                     method: 'POST',
-                    headers: { 'Title': 'From your favorite person 💌', 'Tags': 'heart' },
-                    body: msg
+                    mode: 'cors',
+                    headers: { 'Content-Type': 'text/plain' },
+                    body: `💌 ${msg}`
                 });
-                status.textContent = 'Sent! She should get it any second 💌';
+                if (!res.ok) throw new Error(`Server responded ${res.status}`);
+                status.textContent = 'Sent! They should get it any second 💌';
                 showToast('Alert sent 💌');
                 burstConfetti(['💭','🩷','💗']);
             } catch (err) {
-                status.textContent = "Couldn't send — check your connection.";
-                showToast("Couldn't send it — try again.");
+                console.error('ntfy send failed:', err);
+                status.textContent = `Failed: ${err.message || 'network error'}`;
+                showToast("Couldn't send it — see status below.");
             } finally {
-                let secondsLeft = 15;
-                const countdownTimer = setInterval(() => {
-                    secondsLeft--;
-                    if (secondsLeft > 0) {
-                        status.textContent = `You can send another in ${secondsLeft}s`;
-                    } else {
-                        clearInterval(countdownTimer);
-                        status.textContent = '';
-                        missingCooldown = false;
-                        btn.disabled = false;
-                    }
-                }, 1000);
+                btn.disabled = false;
             }
         }
         let toastTimer;
